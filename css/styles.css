@@ -1,0 +1,526 @@
+/* Makor Hebrew Foundation — modern static site */
+
+:root {
+  --ink: #1a1814;
+  --ink-muted: #4a453c;
+  --paper: #faf8f4;
+  --paper-deep: #f0ebe2;
+  --accent: #2c5f4f;
+  --accent-hover: #234a3d;
+  --accent-soft: rgba(44, 95, 79, 0.12);
+  --gold: #8b6914;
+  --border: rgba(26, 24, 20, 0.1);
+  --shadow: 0 24px 48px -12px rgba(26, 24, 20, 0.12);
+  --radius: 12px;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --max-read: 42rem;
+  /* Centered column: left-aligned text, block centered on the page */
+  --content-max: 42rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand--with-logo {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(100%, 26rem);
+}
+
+.brand-logo {
+  width: 72px;
+  height: auto;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.nav-list a:hover {
+  color: var(--accent);
+}
+
+.hero {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+  overflow: visible;
+}
+
+/* Two columns: texture only on the left; plain paper on the right (manuscript) */
+.hero-split {
+  max-width: 80rem;
+  margin: 0 auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  min-height: min(70vh, 560px);
+  overflow: visible;
+}
+
+.hero-text-col {
+  padding: clamp(2rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 2.75rem);
+  background-color: var(--paper-deep);
+  background-image: url("../assets/images/background-makor.jpg");
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.hero-text-panel {
+  position: absolute;
+  top: 50%;
+  left: clamp(1.25rem, 4vw, 2.75rem);
+  transform: translateY(-50%);
+  z-index: 2;
+  box-sizing: border-box;
+  width: 60%;
+  max-width: 52rem;
+  text-align: left;
+  padding: 1.75rem 2rem;
+  background: rgba(250, 248, 244, 0.78);
+  border: 1px solid rgba(26, 24, 20, 0.08);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 36px rgba(26, 24, 20, 0.07);
+}
+
+.hero-figure-col {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  padding: clamp(2rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-figure {
+  margin: 0;
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.hero-caption {
+  margin: 0.65rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--ink-muted);
+  max-width: none;
+}
+
+@media (max-width: 900px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-text-col {
+    justify-content: center;
+    align-items: stretch;
+    padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .hero-text-panel {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 32rem;
+    text-align: center;
+  }
+
+  .hero-lead {
+    margin-inline: auto;
+  }
+
+  .hero-figure-col {
+    padding-top: 0;
+  }
+}
+
+main {
+  box-sizing: content-box;
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1.5rem 4rem;
+  text-align: left;
+}
+
+.section {
+  padding-top: 4rem;
+  scroll-margin-top: 5rem;
+}
+
+.section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+}
+
+.prose {
+  max-width: none;
+  color: var(--ink-muted);
+}
+
+.prose p {
+  margin: 0 0 1.25rem;
+}
+
+.prose em {
+  color: var(--ink);
+  font-style: italic;
+}
+
+blockquote {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--accent);
+  background: var(--paper-deep);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+blockquote p {
+  margin: 0;
+}
+
+.contact-card,
+.support-card {
+  margin-top: 1.5rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: none;
+}
+
+.contact-card h3,
+.support-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.contact-card p,
+.support-card p {
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+}
+
+.contact-form {
+  margin-top: 1.25rem;
+}
+
+.contact-field {
+  margin-bottom: 1.1rem;
+}
+
+.contact-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.contact-submit {
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  background: var(--paper-deep);
+}
+
+.footer-inner {
+  box-sizing: content-box;
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.footer-nav a {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.footer-nav a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: rgba(250, 248, 244, 0.98);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: none;
+  }
+
+  .nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .site-header {
+    position: relative;
+  }
+
+  .brand-logo {
+    width: 56px;
+  }
+
+  .brand--with-logo {
+    max-width: none;
+  }
+}
